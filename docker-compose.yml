@@ -1,0 +1,25 @@
+
+services:
+  red:
+    build: ./backend_red
+    ports:
+      - "9001:9001"
+
+  yellow:
+    build: ./backend_yellow
+    ports:
+      - "9002:9002"
+
+  green:
+    build: ./backend_green
+    ports:
+      - "9003:9003"
+
+  loadbalancer:
+    build: ./loadbalancer
+    ports:
+      - "8080:8080"
+    depends_on:
+      - red
+      - yellow
+      - green
